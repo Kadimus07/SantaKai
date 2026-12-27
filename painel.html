@@ -1,1 +1,342 @@
 
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2d">
+  <title>Painel SantaKai</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      background: #0b1424;
+    }
+
+    header {
+      min-height: 75px;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background: #101b2d;
+      border-bottom: 1px solid #b99537;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #f4c542;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .brand img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
+
+    .user {
+      color: #cbd3df;
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .layout {
+      display: flex;
+      min-height: calc(100vh - 75px);
+    }
+
+    aside {
+      width: 245px;
+      flex-shrink: 0;
+      padding: 25px 15px;
+      background: #101b2d;
+      border-right: 1px solid #29364a;
+    }
+
+    aside h2 {
+      color: #d7b64f;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin: 10px 12px 18px;
+    }
+
+    nav {
+      display: grid;
+      gap: 7px;
+    }
+
+    nav a {
+      display: block;
+      padding: 13px;
+      border-radius: 8px;
+      color: #dce3ed;
+      text-decoration: none;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: rgba(244,197,66,.12);
+      color: #f4c542;
+    }
+
+    main {
+      flex: 1;
+      min-width: 0;
+      padding: 35px;
+    }
+
+    .welcome {
+      margin-bottom: 30px;
+    }
+
+    .welcome h1 {
+      color: #f4c542;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .welcome p {
+      color: #aeb9c9;
+      line-height: 1.6;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 22px;
+      background: #142238;
+      border: 1px solid #293b54;
+      border-radius: 13px;
+      min-height: 125px;
+    }
+
+    .card span {
+      display: block;
+      font-size: 25px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      color: #f4c542;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #aeb9c9;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .logout {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      border: 1px solid #8e5260;
+      border-radius: 8px;
+      color: #ffd7df;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        display: block;
+      }
+
+      aside {
+        width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid #29364a;
+      }
+
+      nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      main {
+        padding: 25px 18px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 12px;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      .user {
+        font-size: 11px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="./santakai-logo.png" alt="SantaKai">
+    <span>SantaKai Admin</span>
+  </div>
+
+  <div class="user">
+    <div id="usuario">Verificando acesso...</div>
+    <div id="cargo"></div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside>
+    <h2>ADMINISTRAÇÃO</h2>
+
+    <nav>
+      <a href="#" class="active">⌂ Visão geral</a>
+      <a href="#">▤ Conteúdo do site</a>
+      <a href="#">◷ Programação</a>
+      <a href="#">♙ Convidados</a>
+      <a href="#">✿ Cosplay</a>
+      <a href="#">▣ Expositores</a>
+      <a href="#">▧ Galeria</a>
+      <a href="#">♧ Ingressos</a>
+      <a href="#">$ Financeiro</a>
+      <a href="#">♧ Patrocinadores</a>
+      <a href="#">♙ Equipe e acessos</a>
+      <a href="#">⚙ Configurações</a>
+    </nav>
+
+    <button class="logout" id="sair">Sair do painel</button>
+  </aside>
+
+  <main>
+    <section class="welcome">
+      <h1>Visão geral</h1>
+      <p>
+        Bem-vindo ao centro de administração do SantaKai.
+        Gerencie as informações e os conteúdos do evento.
+      </p>
+    </section>
+
+    <section class="cards">
+
+      <div class="card">
+        <span>▤</span>
+        <h3>Conteúdo do site</h3>
+        <p>Gerencie textos e informações das páginas.</p>
+      </div>
+
+      <div class="card">
+        <span>◷</span>
+        <h3>Programação</h3>
+        <p>Organize atrações, horários e atividades.</p>
+      </div>
+
+      <div class="card">
+        <span>✿</span>
+        <h3>Cosplay</h3>
+        <p>Gerencie inscrições e vencedores.</p>
+      </div>
+
+      <div class="card">
+        <span>▣</span>
+        <h3>Expositores</h3>
+        <p>Cadastre lojas, artistas e parceiros.</p>
+      </div>
+
+      <div class="card">
+        <span>▧</span>
+        <h3>Galeria</h3>
+        <p>Organize as fotografias do evento.</p>
+      </div>
+
+      <div class="card">
+        <span>♙</span>
+        <h3>Equipe</h3>
+        <p>Gerencie usuários e permissões.</p>
+      </div>
+
+    </section>
+  </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "SUA_PROJECT_URL";
+const SUPABASE_KEY = "SUA_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function verificarAcesso() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.replace("./admin.html");
+    return;
+  }
+
+  const { data: perfil, error: erroPerfil } = await supabaseClient
+    .from("profiles")
+    .select("role, active, full_name")
+    .eq("id", data.session.user.id)
+    .single();
+
+  if (erroPerfil || !perfil || !perfil.active) {
+    await supabaseClient.auth.signOut();
+    window.location.replace("./admin.html");
+    return;
+  }
+
+  document.getElementById("usuario").textContent =
+    perfil.full_name || data.session.user.email;
+
+  document.getElementById("cargo").textContent =
+    perfil.role || "Usuário";
+}
+
+document.getElementById("sair").addEventListener("click", async function() {
+  await supabaseClient.auth.signOut();
+  window.location.replace("./admin.html");
+});
+
+verificarAcesso();
+</script>
+
+</body>
+</html>
