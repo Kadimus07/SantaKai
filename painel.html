@@ -248,8 +248,6 @@
         Gerencie as informações e os conteúdos do evento.
       </p>
     </section>
-
-    <section class="cards">
     <section id="editor-conteudo" class="card" style="display:none; margin-bottom:25px;">
 
       <h2 style="color:#f4c542; margin-bottom:20px;">
@@ -289,6 +287,8 @@
 
       <p id="status-conteudo" style="margin-top:15px; color:#cbd3df;"></p>
 
+    </section>
+    <section class="cards">
     </section>
       <div class="card">
         <span>▤</span>
@@ -373,9 +373,7 @@ document.getElementById("sair").addEventListener("click", async function() {
   await supabaseClient.auth.signOut();
   window.location.replace("./admin.html");
 });
-
-verificarAcesso();
-  // EDITOR DE CONTEUDO SANTAKAI
+// EDITOR DE CONTEUDO SANTAKAI
 
 const editor = document.getElementById("editor-conteudo");
 const menuConteudo = document.getElementById("menu-conteudo");
@@ -452,7 +450,7 @@ document.getElementById("salvar-conteudo").addEventListener("click", async funct
 
   statusConteudo.textContent = "Alterações salvas com sucesso!";
 });
+verificarAcesso()
 </script>
-
 </body>
 </html>
