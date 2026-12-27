@@ -590,36 +590,48 @@ header {
 <script>
 (function () {
   const container = document.getElementById("sakura-petals");
+  const hero = document.querySelector(".hero");
 
-  if (!container) return;
+  if (!container || !hero) return;
 
-  const total = window.matchMedia(
-    "(max-width: 600px)"
-  ).matches ? 18 : 32;
+  // Coloca as pétalas dentro do banner
+  hero.appendChild(container);
+
+  const mobile = window.matchMedia("(max-width: 600px)").matches;
+  const total = mobile ? 18 : 32;
+
+  container.innerHTML = "";
 
   for (let i = 0; i < total; i++) {
     const petal = document.createElement("span");
-
     petal.className = "sakura-petal";
 
     petal.style.setProperty(
-      "--left", Math.random() * 100 + "%"
+      "--left", (62 + Math.random() * 38) + "%"
     );
 
     petal.style.setProperty(
-      "--size", (7 + Math.random() * 10) + "px"
+      "--top", (5 + Math.random() * 50) + "%"
     );
 
     petal.style.setProperty(
-      "--duration", (9 + Math.random() * 12) + "s"
+      "--size", (6 + Math.random() * 8) + "px"
     );
 
     petal.style.setProperty(
-      "--delay", (-Math.random() * 20) + "s"
+      "--duration", (8 + Math.random() * 7) + "s"
     );
 
     petal.style.setProperty(
-      "--opacity", (0.45 + Math.random() * 0.5)
+      "--delay", (-Math.random() * 15) + "s"
+    );
+
+    petal.style.setProperty(
+      "--drift", (100 + Math.random() * 150) + "px"
+    );
+
+    petal.style.setProperty(
+      "--opacity", (0.5 + Math.random() * 0.45)
     );
 
     container.appendChild(petal);
