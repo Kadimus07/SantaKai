@@ -558,5 +558,46 @@ header {
     <br>Anime • Games • Cultura Geek
   </footer>
 
+<div id="sakura-petals" aria-hidden="true"></div>
+
+<script>
+(function () {
+  const container = document.getElementById("sakura-petals");
+
+  if (!container) return;
+
+  const total = window.matchMedia(
+    "(max-width: 600px)"
+  ).matches ? 18 : 32;
+
+  for (let i = 0; i < total; i++) {
+    const petal = document.createElement("span");
+
+    petal.className = "sakura-petal";
+
+    petal.style.setProperty(
+      "--left", Math.random() * 100 + "%"
+    );
+
+    petal.style.setProperty(
+      "--size", (7 + Math.random() * 10) + "px"
+    );
+
+    petal.style.setProperty(
+      "--duration", (9 + Math.random() * 12) + "s"
+    );
+
+    petal.style.setProperty(
+      "--delay", (-Math.random() * 20) + "s"
+    );
+
+    petal.style.setProperty(
+      "--opacity", (0.45 + Math.random() * 0.5)
+    );
+
+    container.appendChild(petal);
+  }
+})();
+</script>
 </body>
 </html>
