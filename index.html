@@ -524,6 +524,84 @@ header {
       <a href="#cosplay">Cosplay</a>
       <a href="#local">Localização</a>
     </nav>
+    
+<style>
+/* BOTÕES ANIMADOS — SANTAKAI */
+
+.hero a,
+.hero button,
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    background-color .3s ease;
+  cursor: pointer;
+}
+
+/* Brilho suave ao passar o mouse */
+.hero a::after,
+.hero button::after,
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 45%;
+  height: 200%;
+  background: rgba(255,255,255,.35);
+  transform: rotate(25deg);
+  transition: left .65s ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .hero a:hover,
+  .hero button:hover,
+  .btn:hover {
+    transform: translateY(-4px) scale(1.025);
+    box-shadow: 0 10px 28px rgba(255,193,55,.30);
+  }
+
+  .hero a:hover::after,
+  .hero button:hover::after,
+  .btn:hover::after {
+    left: 140%;
+  }
+}
+
+/* Resposta ao toque */
+.hero a:active,
+.hero button:active,
+.btn:active {
+  transform: scale(.96);
+  box-shadow: 0 3px 12px rgba(255,193,55,.25);
+}
+
+/* Acessibilidade */
+.hero a:focus-visible,
+.hero button:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid #ffe49a;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero a,
+  .hero button,
+  .btn {
+    transition: none;
+  }
+
+  .hero a::after,
+  .hero button::after,
+  .btn::after {
+    display: none;
+  }
+}
+</style>
+
   </header>
 
   <main>
