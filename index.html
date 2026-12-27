@@ -30,13 +30,20 @@
       align-items: center;
       border-bottom: 1px solid #ffffff18;
     }
-
     .logo {
-      color: #f4c542;
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo img {
+  display: block;
+  width: auto;
+  height: 65px;
+  max-width: 230px;
+  object-fit: contain;
+}
 
     nav {
       display: flex;
@@ -158,15 +165,21 @@
       font-size: 13px;
     }
 
-    @media (max-width: 650px) {
-      header {
-        flex-direction: column;
-        gap: 15px;
-      }
+      @media (max-width: 650px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .logo img {
+    height: 58px;
+    max-width: 210px;
+  }
 
       nav {
         justify-content: center;
         gap: 14px;
+        
       }
 
       .hero {
@@ -515,7 +528,9 @@ header {
 <body>
 
   <header>
-    <div class="logo">SantaKai</div>
+        <a class="logo" href="#inicio" aria-label="SantaKai - início">
+      <img src="./santakai-logo.png" alt="SantaKai">
+    </a>
 
     <nav>
       <a href="#inicio">Início</a>
