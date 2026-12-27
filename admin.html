@@ -152,5 +152,49 @@
 
   </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://gmmdarzqdwuzaaxbsewi.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_5VCflmjMUo4ZdEUbhw4ZVA_7hO3iIFh";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("login-form").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const senha = document.getElementById("senha").value;
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: senha
+    });
+
+    if (error) throw error;
+
+    const { data: perfil, error: erroPerfil } = await supabaseClient
+      .from("profiles")
+      .select("role, active, full_name")
+      .eq("id", data.user.id)
+      .single();
+
+    if (erroPerfil || !perfil || !perfil.active) {
+      await supabaseClient.auth.signOut();
+      throw new Error("Usuário sem perfil ativo no painel.");
+    }
+
+    alert("Login realizado! Bem-vindo ao Painel SantaKai.");
+
+  } catch (error) {
+    alert("Não foi possível entrar: " + error.message);
+  }
+});
+</script>
+
 </body>
 </html>
