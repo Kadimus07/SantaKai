@@ -661,6 +661,29 @@ header {
   }
 }
 
+/* ANIMAÇÃO DE ENTRADA DAS SEÇÕES */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity .8s ease,
+    transform .8s ease;
+}
+
+.reveal-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 </style>
 
   </header>
@@ -797,6 +820,39 @@ header {
     container.appendChild(petal);
   }
 })();
+</script>
+  
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const sections = document.querySelectorAll(
+    "section, .dark-section"
+  );
+
+  sections.forEach(function (section) {
+    section.classList.add("reveal-section");
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    sections.forEach(function (section) {
+      observer.observe(section);
+    });
+  } else {
+    sections.forEach(function (section) {
+      section.classList.add("visible");
+    });
+  }
+});
 </script>
 </body>
 </html>
