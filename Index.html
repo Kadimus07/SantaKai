@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="SantaKai — encontro de anime, games e cultura geek em Santa Fé do Sul.">
+  <title>SantaKai | Anime, Games e Cultura Geek</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #101b2d;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 85px;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffffff18;
+    }
+
+    .logo {
+      color: #f4c542;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #f4c542;
+    }
+
+    .hero {
+      min-height: 570px;
+      padding: 100px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 80% 40%, #254d75 0%, transparent 45%),
+        linear-gradient(120deg, #101b2d, #172b45);
+    }
+
+    .tag {
+      color: #f4c542;
+      letter-spacing: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 82px);
+      line-height: 1.05;
+      max-width: 750px;
+    }
+
+    h1 span {
+      color: #f4c542;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin-top: 25px;
+      color: #c4cfdd;
+      font-size: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 14px 26px;
+      background: #f4c542;
+      color: #101b2d;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 5px;
+      width: fit-content;
+    }
+
+    section {
+      padding: 85px 8%;
+    }
+
+    .section-title {
+      color: #f4c542;
+      font-size: 34px;
+      margin-bottom: 18px;
+    }
+
+    .intro {
+      max-width: 750px;
+      color: #c4cfdd;
+      font-size: 17px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .card {
+      background: #192a40;
+      border: 1px solid #ffffff12;
+      border-radius: 9px;
+      padding: 28px;
+    }
+
+    .card h3 {
+      color: #f4c542;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #c4cfdd;
+    }
+
+    .dark-section {
+      background: #0b1422;
+    }
+
+    .location {
+      color: #c4cfdd;
+      margin-top: 15px;
+    }
+
+    footer {
+      padding: 35px 8%;
+      text-align: center;
+      color: #aab6c7;
+      border-top: 1px solid #ffffff18;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .hero {
+        min-height: 480px;
+        padding-top: 75px;
+        padding-bottom: 75px;
+      }
+
+      section {
+        padding: 65px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">SantaKai</div>
+
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#atracoes">Atrações</a>
+      <a href="#cosplay">Cosplay</a>
+      <a href="#local">Localização</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="tag">ANIME • GAMES • CULTURA GEEK</div>
+
+      <h1>O seu universo.<br>
+        <span>Nosso encontro.</span>
+      </h1>
+
+      <p>
+        Um encontro para celebrar a criatividade,
+        a diversão e tudo aquilo que faz parte
+        do universo geek.
+      </p>
+
+      <a class="button" href="#sobre">Conheça o SantaKai</a>
+    </section>
+
+    <section id="sobre">
+      <h2 class="section-title">Bem-vindo ao SantaKai</h2>
+
+      <p class="intro">
+        O SantaKai nasce para reunir fãs de anime,
+        games, cosplay e cultura geek em uma
+        experiência especial para todas as idades.
+        Nossa primeira edição acontece em
+        Santa Fé do Sul, São Paulo.
+      </p>
+    </section>
+
+    <section class="dark-section" id="atracoes">
+      <h2 class="section-title">Um universo de atrações</h2>
+
+      <p class="intro">
+        Estamos preparando experiências para
+        diferentes públicos e comunidades.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Anime e Mangá</h3>
+          <p>Um espaço para celebrar histórias e personagens.</p>
+        </article>
+
+        <article class="card">
+          <h3>Games</h3>
+          <p>Encontros e experiências no universo dos jogos.</p>
+        </article>
+
+        <article class="card">
+          <h3>Cultura Geek</h3>
+          <p>Um encontro de criatividade, diversão e comunidade.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cosplay">
+      <h2 class="section-title">Concurso Cosplay</h2>
+      <p class="intro">
+        Prepare seu personagem! Em breve,
+        divulgaremos as informações sobre
+        inscrições e participação.
+      </p>
+    </section>
+
+    <section class="dark-section" id="local">
+      <h2 class="section-title">Onde acontece</h2>
+      <p class="location">
+        Santa Fé do Sul — São Paulo, Brasil.
+      </p>
+      <p class="location">
+        Data e local específico serão divulgados em breve.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    SantaKai © 2026 — Todos os direitos reservados.
+    <br>Anime • Games • Cultura Geek
+  </footer>
+
+</body>
+</html>
