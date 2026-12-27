@@ -428,27 +428,39 @@ header {
 
 /* ===== ANIMAÇÃO DAS PÉTALAS ===== */
 
+/* SAKURA — PÉTALAS SAINDO DA CEREJEIRA */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
 #sakura-petals {
-  position: fixed;
+  position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 8;
+  z-index: 2;
+}
+
+.hero > *:not(#sakura-petals) {
+  position: relative;
+  z-index: 3;
 }
 
 .sakura-petal {
   position: absolute;
-  top: -35px;
+  top: var(--top);
   left: var(--left);
   width: var(--size);
   height: calc(var(--size) * 1.35);
+  border-radius: 90% 5% 90% 5%;
   background: linear-gradient(
     135deg,
-    #ffd4e5,
+    #ffe0eb,
     #f58ab5 65%,
     #d94d87
   );
-  border-radius: 90% 5% 90% 5%;
   opacity: var(--opacity);
   animation: sakuraFall var(--duration) linear var(--delay) infinite;
   will-change: transform;
@@ -456,19 +468,16 @@ header {
 
 @keyframes sakuraFall {
   0% {
-    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  25% {
-    transform: translate3d(35px, 25vh, 0) rotate(100deg);
+  30% {
+    transform: translate3d(-45px, 20vh, 0) rotate(120deg);
   }
-  50% {
-    transform: translate3d(-25px, 50vh, 0) rotate(210deg);
-  }
-  75% {
-    transform: translate3d(35px, 75vh, 0) rotate(300deg);
+  65% {
+    transform: translate3d(-110px, 48vh, 0) rotate(250deg);
   }
   100% {
-    transform: translate3d(-15px, 110vh, 0) rotate(420deg);
+    transform: translate3d(calc(var(--drift) * -1), 85vh, 0) rotate(420deg);
   }
 }
 
@@ -477,6 +486,8 @@ header {
     display: none;
   }
 }
+
+
   </style>
 </head>
 
