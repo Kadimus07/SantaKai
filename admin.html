@@ -1,1 +1,156 @@
 
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2d">
+  <title>Painel Administrativo | SantaKai</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      background:
+        linear-gradient(rgba(5,10,27,.82), rgba(5,10,27,.94)),
+        url("./santakai-sakura-background.png") center/cover fixed;
+    }
+
+    .login {
+      width: 100%;
+      max-width: 420px;
+      padding: 38px 28px;
+      text-align: center;
+      background: rgba(16,27,45,.94);
+      border: 1px solid rgba(244,197,66,.4);
+      border-radius: 18px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.35);
+    }
+
+    .logo {
+      width: 115px;
+      max-width: 45%;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      color: #f4c542;
+      font-size: 25px;
+      margin-bottom: 9px;
+    }
+
+    .subtitle {
+      color: #c7ceda;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 16px 0 8px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #536078;
+      border-radius: 9px;
+      background: #0c1729;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #f4c542;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      border: none;
+      border-radius: 9px;
+      background: #f4c542;
+      color: #101b2d;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ffe28a;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 24px;
+      color: #e2c76e;
+      font-size: 13px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login">
+
+    <img
+      src="./santakai-logo.png"
+      alt="SantaKai"
+      class="logo"
+    >
+
+    <h1>Painel SantaKai</h1>
+
+    <p class="subtitle">
+      Área administrativa do evento
+    </p>
+
+    <form id="login-form">
+
+      <label for="email">E-mail de acesso</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Seu e-mail"
+        required
+      >
+
+      <label for="senha">Senha</label>
+      <input
+        type="password"
+        id="senha"
+        placeholder="Sua senha"
+        required
+      >
+
+      <button type="submit">
+        Entrar no painel
+      </button>
+
+    </form>
+
+    <a href="./index.html" class="back">
+      ← Voltar ao site SantaKai
+    </a>
+
+  </main>
+
+</body>
+</html>
