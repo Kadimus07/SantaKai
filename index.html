@@ -23,18 +23,31 @@
     }
 
     header {
-      min-height: 85px;
-      padding: 18px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #ffffff18;
-    }
+  min-height: 85px;
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffffff18;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition:
+    background .4s ease,
+    box-shadow .4s ease,
+    padding .4s ease;
+}
     .logo {
   display: flex;
   align-items: center;
   text-decoration: none;
   flex-shrink: 0;
+}
+    header.header-scrolled {
+  background: rgba(5, 10, 27, .96) !important;
+  box-shadow: 0 5px 25px rgba(244, 197, 66, .12);
+  border-bottom: 1px solid rgba(244, 197, 66, .25);
 }
 
 .logo img {
@@ -500,8 +513,9 @@ section,
 
 /* Cabeçalho elegante */
 header {
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background: rgba(7, 13, 30, .72) !important;
   backdrop-filter: blur(12px);
 }
@@ -952,6 +966,24 @@ header {
   } else {
     iniciarAnimacoes();
   }
+})();
+  <script>
+(function () {
+  const header = document.querySelector("header");
+
+  function atualizarCabecalho() {
+    if (window.scrollY > 40) {
+      header.classList.add("header-scrolled");
+    } else {
+      header.classList.remove("header-scrolled");
+    }
+  }
+
+  window.addEventListener("scroll", atualizarCabecalho, {
+    passive: true
+  });
+
+  atualizarCabecalho();
 })();
 </script>
 </body>
