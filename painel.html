@@ -250,7 +250,46 @@
     </section>
 
     <section class="cards">
+    <section id="editor-conteudo" class="card" style="display:none; margin-bottom:25px;">
 
+      <h2 style="color:#f4c542; margin-bottom:20px;">
+        Editor de conteúdo do site
+      </h2>
+
+      <label for="pagina-editor" style="display:block; margin-bottom:8px;">
+        Selecione a página:
+      </label>
+
+      <select id="pagina-editor" style="width:100%; padding:12px; margin-bottom:20px; border-radius:8px;">
+        <option value="inicio">Início</option>
+        <option value="sobre">Sobre</option>
+        <option value="atracoes">Atrações</option>
+        <option value="cosplay">Cosplay</option>
+        <option value="localizacao">Localização</option>
+      </select>
+
+      <label for="titulo-editor" style="display:block; margin-bottom:8px;">
+        Título:
+      </label>
+
+      <input id="titulo-editor" type="text"
+        style="width:100%; padding:12px; margin-bottom:18px; border-radius:8px;">
+
+      <label for="subtitulo-editor" style="display:block; margin-bottom:8px;">
+        Subtítulo:
+      </label>
+
+      <textarea id="subtitulo-editor" rows="4"
+        style="width:100%; padding:12px; margin-bottom:18px; border-radius:8px;"></textarea>
+
+      <button id="salvar-conteudo"
+        style="padding:13px 22px; background:#f4c542; color:#101b2d; border:0; border-radius:8px; font-weight:bold; cursor:pointer;">
+        Salvar alterações
+      </button>
+
+      <p id="status-conteudo" style="margin-top:15px; color:#cbd3df;"></p>
+
+    </section>
       <div class="card">
         <span>▤</span>
         <h3>Conteúdo do site</h3>
