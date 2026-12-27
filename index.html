@@ -43,9 +43,11 @@
   height: 65px;
   max-width: 230px;
   object-fit: contain;
-  animation: logoEntrada 1.2s ease-out both;
+  animation:
+    logoEntrada 1.2s ease-out both,
+    logoBrilho 3.5s ease-in-out 1.2s infinite;
 }
-
+    
 @keyframes logoEntrada {
   from {
     opacity: 0;
@@ -59,6 +61,22 @@
     filter: brightness(1);
   }
 }
+
+@keyframes logoBrilho {
+  0%, 100% {
+    filter:
+      drop-shadow(0 0 3px rgba(244,197,66,.35))
+      drop-shadow(0 0 7px rgba(244,197,66,.15));
+  }
+
+  50% {
+    filter:
+      drop-shadow(0 0 7px rgba(255,215,100,.85))
+      drop-shadow(0 0 17px rgba(244,197,66,.65))
+      drop-shadow(0 0 28px rgba(244,197,66,.30));
+  }
+}
+
     nav {
       display: flex;
       gap: 25px;
