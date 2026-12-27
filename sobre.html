@@ -318,6 +318,61 @@ body::before {
   background-size: cover !important;
   background-attachment: initial !important;
 }
+    /* PÉTALAS DE SAKURA — PÁGINA SOBRE */
+
+#sakura-petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: var(--size);
+  height: calc(var(--size) * 1.35);
+  border-radius: 90% 5% 90% 5%;
+  background: linear-gradient(135deg, #ffe0eb, #f58ab5 65%, #d94d87);
+  opacity: var(--opacity);
+  animation: sakuraFall var(--duration) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+@keyframes sakuraFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--opacity);
+  }
+  25% {
+    transform: translate3d(-25px, 18vh, 0) rotate(100deg);
+  }
+  40% {
+    transform: translate3d(-65px, 32vh, 0) rotate(190deg);
+  }
+  55% {
+    transform: translate3d(-35px, 48vh, 0) rotate(270deg);
+  }
+  75% {
+    transform: translate3d(-100px, 65vh, 0) rotate(340deg);
+    opacity: var(--opacity);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift) * -1), 85vh, 0) rotate(480deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sakura-petals {
+    display: none;
+  }
+}
   </style>
 </head>
 
@@ -338,6 +393,8 @@ body::before {
   </header>
 
   <main>
+    <div id="sakura-petals" 
+      aria-hidden="true"></div>
     <div class="tag">CONHEÇA O SANTAKAI</div>
 
     <h1>Mais que um evento.<br>
@@ -383,6 +440,31 @@ body::before {
       atualizarCabecalho();
     })();
   </script>
+<script>
+(function () {
+  const container = document.getElementById("sakura-petals");
+  if (!container) return;
 
+  const mobile = window.matchMedia("(max-width: 600px)").matches;
+  const total = mobile ? 18 : 32;
+
+  container.innerHTML = "";
+
+  for (let i = 0; i < total; i++) {
+    const petal = document.createElement("span");
+
+    petal.className = "sakura-petal";
+    petal.style.setProperty("--left", (62 + Math.random() * 38) + "%");
+    petal.style.setProperty("--top", (5 + Math.random() * 50) + "%");
+    petal.style.setProperty("--size", (6 + Math.random() * 8) + "px");
+    petal.style.setProperty("--duration", (8 + Math.random() * 7) + "s");
+    petal.style.setProperty("--delay", (-Math.random() * 15) + "s");
+    petal.style.setProperty("--drift", (100 + Math.random() * 150) + "px");
+    petal.style.setProperty("--opacity", (0.5 + Math.random() * 0.45));
+
+    container.appendChild(petal);
+  }
+})();
+    </script>
 </body>
 </html>
