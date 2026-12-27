@@ -615,7 +615,17 @@ header {
     display: none;
   }
 }
+/* EFEITO DO CABEÇALHO AO ROLAR A PÁGINA */
 
+header.header-scrolled {
+  background: rgba(5, 10, 27, .98) !important;
+  box-shadow:
+    0 5px 25px rgba(244, 197, 66, .22),
+    0 1px 12px rgba(244, 197, 66, .12);
+  border-bottom: 1px solid rgba(244, 197, 66, .45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
 
   </style>
 </head>
@@ -961,13 +971,15 @@ header {
     });
   }
 
-  if (document.readyState === "loading") {
+    if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", iniciarAnimacoes);
   } else {
     iniciarAnimacoes();
   }
 })();
-  <script>
+</script>
+
+<script>
 (function () {
   const header = document.querySelector("header");
 
