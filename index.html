@@ -262,6 +262,86 @@ body {
     transition: none;
   }
 }
+    
+/* SANTAKAI — FUNDO ANIMADO */
+
+body {
+  background: #0b1424;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 80% 35%, #e6b83d35, transparent 35%),
+    radial-gradient(ellipse at 20% 80%, #24649b55, transparent 45%),
+    linear-gradient(135deg, #101b2d, #172d49, #0b1424);
+  background-size: 200% 200%;
+  animation: santakaiBackground 12s ease infinite alternate;
+}
+
+@keyframes santakaiBackground {
+  0% { background-position: 0% 30%; }
+  100% { background-position: 100% 70%; }
+}
+
+/* ESTRELAS E PARTÍCULAS NO BANNER */
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #f4c542 1px, transparent 2px),
+    radial-gradient(circle, #ffffff 1px, transparent 2px);
+  background-size: 85px 85px, 130px 130px;
+  background-position: 0 0, 40px 50px;
+  opacity: .35;
+  animation: estrelas 18s linear infinite;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes estrelas {
+  from { background-position: 0 0, 40px 50px; }
+  to { background-position: 85px 85px, 170px 180px; }
+}
+
+/* SEÇÕES COM PROFUNDIDADE */
+
+section:not(.dark-section) {
+  background: linear-gradient(120deg, #14253c, #101b2d);
+}
+
+.dark-section {
+  background: linear-gradient(120deg, #0b1424, #142238);
+}
+
+/* BOTÕES COM BRILHO */
+
+.button {
+  animation: brilhoBotao 3s ease-in-out infinite;
+  touch-action: manipulation;
+}
+
+@keyframes brilhoBotao {
+  0%, 100% {
+    box-shadow: 0 0 8px #f4c54225;
+  }
+  50% {
+    box-shadow: 0 0 24px #f4c54275;
+  }
+}
+
+/* MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero, .hero::before, .button {
+    animation: none;
+  }
+}
   </style>
 </head>
 
