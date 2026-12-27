@@ -342,6 +342,125 @@ section:not(.dark-section) {
     animation: none;
   }
 }
+    
+/* ===== SANTAKAI SAKURA ===== */
+
+body {
+  background: #080d20;
+  position: relative;
+}
+
+/* Cenário japonês fixo no fundo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 9, 25, .35),
+      rgba(5, 9, 25, .65)
+    ),
+    url("./santakai-sakura-background.png")
+    center center / cover no-repeat;
+}
+
+/* Camada escura para preservar a leitura */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 9, 25, .12),
+    rgba(5, 9, 25, .48)
+  );
+}
+
+/* Transparência nas seções */
+header,
+section,
+.dark-section {
+  background-color: transparent !important;
+}
+
+/* Cabeçalho elegante */
+header {
+  position: relative;
+  z-index: 10;
+  background: rgba(7, 13, 30, .72) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Banner integrado ao cenário */
+.hero {
+  background: transparent !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Cartões com fundo translúcido */
+.card {
+  background: rgba(12, 20, 42, .78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(244, 197, 66, .25);
+}
+
+/* ===== ANIMAÇÃO DAS PÉTALAS ===== */
+
+#sakura-petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -35px;
+  left: var(--left);
+  width: var(--size);
+  height: calc(var(--size) * 1.35);
+  background: linear-gradient(
+    135deg,
+    #ffd4e5,
+    #f58ab5 65%,
+    #d94d87
+  );
+  border-radius: 90% 5% 90% 5%;
+  opacity: var(--opacity);
+  animation: sakuraFall var(--duration) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+@keyframes sakuraFall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(35px, 25vh, 0) rotate(100deg);
+  }
+  50% {
+    transform: translate3d(-25px, 50vh, 0) rotate(210deg);
+  }
+  75% {
+    transform: translate3d(35px, 75vh, 0) rotate(300deg);
+  }
+  100% {
+    transform: translate3d(-15px, 110vh, 0) rotate(420deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sakura-petals {
+    display: none;
+  }
+}
   </style>
 </head>
 
