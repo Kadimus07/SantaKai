@@ -179,6 +179,89 @@
         padding: 65px 7%;
       }
     }
+    
+/* FUNDO PERSONALIZADO SANTAKAI */
+
+body {
+  position: relative;
+  background-color: #101b2d;
+  background-image:
+    radial-gradient(circle at 15% 20%, #eac34a12 1px, transparent 2px),
+    radial-gradient(circle at 80% 35%, #ffffff15 1px, transparent 2px),
+    radial-gradient(circle at 45% 75%, #eac34a18 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 0%, #24466b 0%, #101b2d 65%);
+  background-size:
+    110px 110px,
+    150px 150px,
+    190px 190px,
+    100% 100%;
+  background-attachment: fixed;
+}
+
+/* BRILHO SUAVE NO BANNER */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background-size: 200% 200%;
+  animation: fundoVivo 14s ease-in-out infinite alternate;
+}
+
+@keyframes fundoVivo {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* BOTÕES ANIMADOS */
+
+.button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ffdf75;
+  box-shadow: 0 5px 20px #f4c54225;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
+}
+
+.button:hover {
+  transform: translateY(-5px) scale(1.03);
+  background: #ffda69;
+  box-shadow: 0 10px 30px #f4c54255;
+}
+
+.button:active {
+  transform: scale(.96);
+}
+
+/* ANIMAÇÃO DOS CARDS */
+
+.card {
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #f4c54280;
+  box-shadow: 0 12px 28px #00000035;
+}
+
+/* ACESSIBILIDADE: RESPEITAR QUEM PREFERE MENOS MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
+
+  .button,
+  .card {
+    transition: none;
+  }
+}
   </style>
 </head>
 
