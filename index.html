@@ -600,6 +600,22 @@ header {
     display: none;
   }
 }
+  
+/* Ajuste do toque no celular */
+.hero a,
+.hero button,
+.btn {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero a:active,
+.hero button:active,
+.btn:active {
+  transform: translateY(1px) scale(.98);
+  filter: brightness(.94);
+  box-shadow: 0 3px 12px rgba(255,193,55,.30);
+}
+
 </style>
 
   </header>
