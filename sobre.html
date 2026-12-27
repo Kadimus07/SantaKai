@@ -64,11 +64,27 @@
     }
 
     .logo img {
-      display: block;
-      width: auto;
-      height: 65px;
-      max-width: 230px;
-      object-fit: contain;
+  display: block;
+  width: auto;
+  height: 65px;
+  max-width: 230px;
+  object-fit: contain;
+  transition: transform .4s ease, filter .4s ease;
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(244,197,66,.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 13px rgba(244,197,66,.9));
+  }
+}
+
+header.header-scrolled .logo img {
+  transform: scale(.80);
+}
     }
 
     nav {
