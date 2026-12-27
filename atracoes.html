@@ -377,6 +377,16 @@ body::before {
     display: none;
   }
 }
+    /* DESTAQUE DA PÁGINA ATUAL */
+nav a.active {
+  color: #f4c542;
+  text-shadow: 0 0 12px #f4c54280;
+}
+
+nav a.active::after {
+  width: 100%;
+  left: 0;
+}
   </style>
 </head>
 
@@ -486,5 +496,18 @@ body::before {
   }
 })();
     </script>
+  <script>
+(function () {
+  const paginaAtual = window.location.pathname.split("/").pop() || "index.html";
+
+  document.querySelectorAll("nav a").forEach(function (link) {
+    const destino = link.getAttribute("href").split("/").pop();
+
+    if (destino === paginaAtual) {
+      link.classList.add("active");
+    }
+  });
+})();
+  </script>
 </body>
 </html>
