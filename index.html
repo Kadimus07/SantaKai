@@ -616,6 +616,51 @@ header {
   box-shadow: 0 3px 12px rgba(255,193,55,.30);
 }
 
+/* CARTÕES ANIMADOS SANTAKAI */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .35s ease,
+    border-color .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-7px);
+    border-color: #f4c542;
+    box-shadow:
+      0 12px 30px rgba(244,197,66,.16),
+      inset 0 0 18px rgba(244,197,66,.04);
+  }
+}
+
+.card:active {
+  transform: scale(.985);
+  border-color: #f4c542;
+}
+
+.card h3 {
+  transition: color .3s ease;
+}
+
+@media (hover: hover) {
+  .card:hover h3 {
+    color: #ffe28a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card h3 {
+    transition: none;
+  }
+}
+
 </style>
 
   </header>
