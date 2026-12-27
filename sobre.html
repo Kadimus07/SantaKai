@@ -208,11 +208,38 @@ header.header-scrolled .logo img {
         transition: none !important;
       }
     }
+    #sakura-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -30px;
+  width: 12px;
+  height: 12px;
+  background: #f7b8cf;
+  border-radius: 2px 100% 2px 100%;
+  opacity: .8;
+  animation: sakuraFall linear infinite;
+}
+
+@keyframes sakuraFall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(100px, 110vh, 0) rotate(720deg);
+  }
+}
   </style>
 </head>
 
 <body>
-
+<div id="sakura-petals"></div>
   <header>
     <a class="logo" href="./index.html" aria-label="SantaKai - início">
       <img src="./santakai-logo.png" alt="SantaKai">
