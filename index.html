@@ -1039,6 +1039,30 @@ const supabasePublic = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+    async function carregarTextoInicio() {
+  const { data, error } = await supabasePublic
+    .from("site_content")
+    .select("content_key, content_value")
+    .eq("page", "inicio");
+
+  if (error) {
+    console.error("Erro ao carregar conteúdo:", error.message);
+    return;
+  }
+
+  const titulo = data.find(item => item.content_key === "titulo");
+  const subtitulo = data.find(item => item.content_key === "subtitulo");
+
+  if (titulo) {
+    document.getElementById("inicio-titulo").childNodes[0].textContent = titulo.content_value;
+  }
+
+  if (subtitulo) {
+    document.getElementById("inicio-subtitulo").textContent = subtitulo.content_value;
+  }
+}
+
+carregarTextoInicio();
 </script>
 </body>
 </html>
