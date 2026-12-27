@@ -43,8 +43,22 @@
   height: 65px;
   max-width: 230px;
   object-fit: contain;
+  animation: logoEntrada 1.2s ease-out both;
 }
 
+@keyframes logoEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(.94);
+    filter: brightness(.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
     nav {
       display: flex;
       gap: 25px;
@@ -52,14 +66,54 @@
     }
 
     nav a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-    }
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  white-space: nowrap;
+  padding: 6px 2px;
+  transition:
+    color .3s ease,
+    transform .3s ease,
+    text-shadow .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
 
-    nav a:hover {
-      color: #f4c542;
-    }
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #f4c542;
+  box-shadow: 0 0 8px #f4c542;
+  transition: width .3s ease, left .3s ease;
+}
+
+@media (hover: hover) {
+  nav a:hover {
+    color: #ffe28a;
+    transform: translateY(-3px);
+    text-shadow: 0 0 12px #f4c54280;
+  }
+
+  nav a:hover::after {
+    width: 100%;
+    left: 0;
+  }
+}
+
+nav a:active {
+  color: #f4c542;
+  transform: scale(.94);
+}
+
+nav a:focus-visible {
+  outline: 2px solid #f4c542;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
 
     .hero {
       min-height: 570px;
