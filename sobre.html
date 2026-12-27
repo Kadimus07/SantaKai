@@ -469,5 +469,39 @@ body::before {
   }
 })();
     </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+const SUPABASE_URL = "https://gmmdarzqdwuzaaxbsewi.supabase.co";
+const SUPABASE_KEY = "sb_publishable_5VCflmjMUo4ZdEUbhw4ZVA_7hO3iIFh";
+
+const supabasePublic = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+    async function carregarTextoSobre() {
+  const { data, error } = await supabasePublic
+    .from("site_content")
+    .select("content_key, content_value")
+    .eq("page", "sobre");
+
+  if (error) {
+    console.error("Erro ao carregar conteúdo:", error.message);
+    return;
+  }
+
+  const titulo = data.find(item => item.content_key === "titulo");
+  const subtitulo = data.find(item => item.content_key === "subtitulo");
+
+  if (titulo) {
+    document.getElementById("sobre-titulo").childNodes[0].textContent = titulo.content_value;
+  }
+
+  if (subtitulo) {
+    document.getElementById("sobre-subtitulo").textContent = subtitulo.content_value;
+  }
+}
+
+carregarTextoSobre();
+  </script>
 </body>
 </html>
