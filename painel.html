@@ -375,6 +375,83 @@ document.getElementById("sair").addEventListener("click", async function() {
 });
 
 verificarAcesso();
+  // EDITOR DE CONTEUDO SANTAKAI
+
+const editor = document.getElementById("editor-conteudo");
+const menuConteudo = document.getElementById("menu-conteudo");
+const paginaEditor = document.getElementById("pagina-editor");
+const tituloEditor = document.getElementById("titulo-editor");
+const subtituloEditor = document.getElementById("subtitulo-editor");
+const statusConteudo = document.getElementById("status-conteudo");
+
+async function carregarConteudo() {
+  const pagina = paginaEditor.value;
+
+  statusConteudo.textContent = "Carregando conteúdo...";
+
+  const { data, error } = await supabaseClient
+    .from("site_content")
+    .select("content_key, content_value")
+    .eq("page", pagina);
+
+  if (error) {
+    statusConteudo.textContent = "Erro ao carregar: " + error.message;
+    return;
+  }
+
+  const titulo = data.find(item => item.content_key === "titulo");
+  const subtitulo = data.find(item => item.content_key === "subtitulo");
+
+  tituloEditor.value = titulo ? titulo.content_value : "";
+  subtituloEditor.value = subtitulo ? subtitulo.content_value : "";
+
+  statusConteudo.textContent = "Conteúdo carregado.";
+}
+
+menuConteudo.addEventListener("click", function(event) {
+  event.preventDefault();
+
+  document.querySelector(".welcome").style.display = "none";
+  document.querySelector(".cards").style.display = "none";
+
+  editor.style.display = "block";
+
+  carregarConteudo();
+});
+
+paginaEditor.addEventListener("change", carregarConteudo);
+
+document.getElementById("salvar-conteudo").addEventListener("click", async function() {
+  const pagina = paginaEditor.value;
+
+  statusConteudo.textContent = "Salvando...";
+
+  const registros = [
+    {
+      page: pagina,
+      content_key: "titulo",
+      content_value: tituloEditor.value
+    },
+    {
+      page: pagina,
+      content_key: "subtitulo",
+      content_value: subtituloEditor.value
+    }
+  ];
+
+  const { error } = await supabaseClient
+    .from("site_content")
+    .upsert(registros, {
+      onConflict: "page,content_key"
+    });
+
+  if (error) {
+    statusConteudo.textContent = "Erro ao salvar: " + error.message;
+    return;
+  }
+
+  statusConteudo.textContent = "Alterações salvas com sucesso!";
+});
 </script>
 
 </body>
