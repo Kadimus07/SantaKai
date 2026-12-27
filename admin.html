@@ -188,7 +188,7 @@ document.getElementById("login-form").addEventListener("submit", async function(
       throw new Error("Usuário sem perfil ativo no painel.");
     }
 
-    alert("Login realizado! Bem-vindo ao Painel SantaKai.");
+    window.location.href = "./painel.html";
 
   } catch (error) {
     alert("Não foi possível entrar: " + error.message);
