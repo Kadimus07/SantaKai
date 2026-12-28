@@ -179,11 +179,119 @@
         transition-duration: .01ms !important;
       }
     }
+    
+/* TELA DE ABERTURA SANTAKAI */
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #080d20;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+.splash-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.splash-icon {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 0 28px rgba(244,197,66,.12);
+  animation: splashAppear .8s ease both;
+}
+
+.splash-title {
+  color: #f4c542;
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.splash-subtitle {
+  color: #c7ceda;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.splash-progress {
+  width: 170px;
+  height: 3px;
+  background: #26344d;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.splash-progress-bar {
+  width: 40%;
+  height: 100%;
+  background: #f4c542;
+  border-radius: 10px;
+  animation: progressoSantaKai 1.3s ease-in-out infinite;
+}
+
+.splash-loading {
+  color: #aab4c8;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+@keyframes progressoSantaKai {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes splashAppear {
+  from {
+    opacity: 0;
+    transform: scale(.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
   </style>
 </head>
 
 <body>
 
+<div class="splash-screen" id="splash-screen">
+
+  <img
+    src="./santakai-icon-512.png"
+    alt="Garça SantaKai"
+    class="splash-icon"
+  >
+
+  <h1 class="splash-title">Painel SantaKai</h1>
+
+  <p class="splash-subtitle">
+    Centro de administração
+  </p>
+
+  <div class="splash-progress">
+    <div class="splash-progress-bar"></div>
+  </div>
+
+  <p class="splash-loading">Carregando...</p>
+
+</div>
+  
   <main class="login">
 
     <img
@@ -285,6 +393,21 @@
       });
     }
   </script>
+  
+<script>
+  setTimeout(() => {
+    const splash = document.getElementById("splash-screen");
+
+    if (splash) {
+      splash.classList.add("hide");
+
+      setTimeout(() => {
+        splash.remove();
+      }, 650);
+    }
+  }, 1400);
+</script>
+  
 
 </body>
 </html>
