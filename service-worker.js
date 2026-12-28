@@ -1,10 +1,12 @@
 
-const CACHE_NAME = "santakai-admin-v1";
+const CACHE_NAME = "santakai-admin-v2";
 
 const FILES_TO_CACHE = [
   "./admin.html",
   "./painel.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./santakai-icon-192.png",
+  "./santakai-icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
