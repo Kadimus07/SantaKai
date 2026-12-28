@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101b2d">
   <title>Painel SantaKai</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SantaKai">
 
   <style>
     * {
@@ -148,6 +152,24 @@
       line-height: 1.5;
     }
 
+    .cargo-administradora {
+      color: #ff3333;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .cargo-financeiro {
+      color: #ff8c00;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .cargo-coordenador {
+      color: #22c55e;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
     .logout {
       width: 100%;
       margin-top: 25px;
@@ -200,29 +222,7 @@
         grid-template-columns: 1fr;
       }
     }
-    .cargo-administradora {
-  color: #ff3333;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.cargo-financeiro {
-  color: #ff8c00;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.cargo-coordenador {
-  color: #22c55e;
-  font-weight: 800;
-  text-transform: uppercase;
-}
   </style>
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#101b2d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SantaKai">
 </head>
 
 <body>
@@ -263,6 +263,7 @@
   </aside>
 
   <main>
+
     <section class="welcome">
       <h1>Visão geral</h1>
       <p>
@@ -270,7 +271,9 @@
         Gerencie as informações e os conteúdos do evento.
       </p>
     </section>
-    <section id="editor-conteudo" class="card" style="display:none; margin-bottom:25px;">
+
+    <section id="editor-conteudo" class="card"
+      style="display:none; margin-bottom:25px;">
 
       <h2 style="color:#f4c542; margin-bottom:20px;">
         Editor de conteúdo do site
@@ -280,7 +283,8 @@
         Selecione a página:
       </label>
 
-      <select id="pagina-editor" style="width:100%; padding:12px; margin-bottom:20px; border-radius:8px;">
+      <select id="pagina-editor"
+        style="width:100%; padding:12px; margin-bottom:20px; border-radius:8px;">
         <option value="inicio">Início</option>
         <option value="sobre">Sobre</option>
         <option value="atracoes">Atrações</option>
@@ -307,11 +311,13 @@
         Salvar alterações
       </button>
 
-      <p id="status-conteudo" style="margin-top:15px; color:#cbd3df;"></p>
+      <p id="status-conteudo"
+        style="margin-top:15px; color:#cbd3df;"></p>
 
     </section>
+
     <section class="cards">
-    </section>
+
       <div class="card">
         <span>▤</span>
         <h3>Conteúdo do site</h3>
@@ -349,8 +355,8 @@
       </div>
 
     </section>
-  </main>
 
+  </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -364,64 +370,103 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+// VERIFICAÇÃO DE ACESSO
+
 async function verificarAcesso() {
-  const { data, error } = await supabaseClient.auth.getSession();
+  const usuarioElemento = document.getElementById("usuario");
+  const cargoElemento = document.getElementById("cargo");
 
-  if (error || !data.session) {
-    window.location.replace("./admin.html");
-    return;
+  usuarioElemento.textContent = "Verificando acesso...";
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data.session) {
+      window.location.replace("./admin.html");
+      return;
+    }
+
+    const { data: perfil, error: erroPerfil } =
+      await supabaseClient
+        .from("profiles")
+        .select("role, active, full_name")
+        .eq("id", data.session.user.id)
+        .single();
+
+    if (erroPerfil) {
+      throw erroPerfil;
+    }
+
+    if (!perfil || perfil.active !== true) {
+      usuarioElemento.textContent = "Acesso não autorizado.";
+      await supabaseClient.auth.signOut();
+      window.location.replace("./admin.html");
+      return;
+    }
+
+    // NOME DO USUÁRIO
+
+    usuarioElemento.textContent =
+      perfil.full_name || data.session.user.email;
+
+    // IDENTIFICAÇÃO DO CARGO
+
+    const papel = String(perfil.role || "")
+      .trim()
+      .toLowerCase();
+
+    const cargos = {
+      administradora: {
+        nome: "ADMINISTRADORA",
+        classe: "cargo-administradora"
+      },
+      financeiro: {
+        nome: "FINANCEIRO",
+        classe: "cargo-financeiro"
+      },
+      coordenador: {
+        nome: "COORDENADOR",
+        classe: "cargo-coordenador"
+      }
+    };
+
+    cargoElemento.classList.remove(
+      "cargo-administradora",
+      "cargo-financeiro",
+      "cargo-coordenador"
+    );
+
+    if (cargos[papel]) {
+      cargoElemento.textContent = cargos[papel].nome;
+      cargoElemento.classList.add(cargos[papel].classe);
+    } else {
+      cargoElemento.textContent = perfil.role || "Usuário";
+    }
+
+  } catch (erro) {
+    console.error("Erro na verificação de acesso:", erro);
+
+    usuarioElemento.textContent =
+      "Erro ao verificar acesso: " + (erro.message || "Erro desconhecido");
   }
-
-  const { data: perfil, error: erroPerfil } = await supabaseClient
-    .from("profiles")
-    .select("role, active, full_name")
-    .eq("id", data.session.user.id)
-    .single();
-
-  if (erroPerfil || !perfil || !perfil.active) {
-    await supabaseClient.auth.signOut();
-    window.location.replace("./admin.html");
-    return;
-  }
-
-  const cargo = document.getElementById("cargo");
-
-const papel = String(perfil.role || "Usuário")
-  .trim()
-  .toLowerCase();
-
-const cargos = {
-  administradora: {
-    nome: "ADMINISTRADORA",
-    classe: "cargo-administradora"
-  },
-  financeiro: {
-    nome: "FINANCEIRO",
-    classe: "cargo-financeiro"
-  },
-  coordenador: {
-    nome: "COORDENADOR",
-    classe: "cargo-coordenador"
-  }
-};
-
-cargo.textContent = cargos[papel]?.nome || perfil.role || "Usuário";
-
-cargo.classList.remove(
-  "cargo-administradora",
-  "cargo-financeiro",
-  "cargo-coordenador"
-);
-
-if (cargos[papel]) {
-  cargo.classList.add(cargos[papel].classe);
 }
 
-document.getElementById("sair").addEventListener("click", async function() {
-  await supabaseClient.auth.signOut();
-  window.location.replace("./admin.html");
-});
-// EDITOR DE CONTEUDO SANTAKAI
+// BOTÃO SAIR
+
+document.getElementById("sair").addEventListener(
+  "click",
+  async function() {
+    await supabaseClient.auth.signOut();
+    window.location.replace("./admin.html");
+  }
+);
+
+// EDITOR DE CONTEÚDO
 
 const editor = document.getElementById("editor-conteudo");
 const menuConteudo = document.getElementById("menu-conteudo");
@@ -441,15 +486,24 @@ async function carregarConteudo() {
     .eq("page", pagina);
 
   if (error) {
-    statusConteudo.textContent = "Erro ao carregar: " + error.message;
+    statusConteudo.textContent =
+      "Erro ao carregar: " + error.message;
     return;
   }
 
-  const titulo = data.find(item => item.content_key === "titulo");
-  const subtitulo = data.find(item => item.content_key === "subtitulo");
+  const titulo = data.find(
+    item => item.content_key === "titulo"
+  );
 
-  tituloEditor.value = titulo ? titulo.content_value : "";
-  subtituloEditor.value = subtitulo ? subtitulo.content_value : "";
+  const subtitulo = data.find(
+    item => item.content_key === "subtitulo"
+  );
+
+  tituloEditor.value =
+    titulo ? titulo.content_value : "";
+
+  subtituloEditor.value =
+    subtitulo ? subtitulo.content_value : "";
 
   statusConteudo.textContent = "Conteúdo carregado.";
 }
@@ -467,46 +521,60 @@ menuConteudo.addEventListener("click", function(event) {
 
 paginaEditor.addEventListener("change", carregarConteudo);
 
-document.getElementById("salvar-conteudo").addEventListener("click", async function() {
-  const pagina = paginaEditor.value;
+// SALVAR CONTEÚDO
 
-  statusConteudo.textContent = "Salvando...";
+document.getElementById("salvar-conteudo").addEventListener(
+  "click",
+  async function() {
+    const pagina = paginaEditor.value;
 
-  const registros = [
-    {
-      page: pagina,
-      content_key: "titulo",
-      content_value: tituloEditor.value
-    },
-    {
-      page: pagina,
-      content_key: "subtitulo",
-      content_value: subtituloEditor.value
+    statusConteudo.textContent = "Salvando...";
+
+    const registros = [
+      {
+        page: pagina,
+        content_key: "titulo",
+        content_value: tituloEditor.value
+      },
+      {
+        page: pagina,
+        content_key: "subtitulo",
+        content_value: subtituloEditor.value
+      }
+    ];
+
+    const { error } = await supabaseClient
+      .from("site_content")
+      .upsert(registros, {
+        onConflict: "page,content_key"
+      });
+
+    if (error) {
+      statusConteudo.textContent =
+        "Erro ao salvar: " + error.message;
+      return;
     }
-  ];
 
-  const { error } = await supabaseClient
-    .from("site_content")
-    .upsert(registros, {
-      onConflict: "page,content_key"
-    });
-
-  if (error) {
-    statusConteudo.textContent = "Erro ao salvar: " + error.message;
-    return;
+    statusConteudo.textContent =
+      "Alterações salvas com sucesso!";
   }
+);
 
-  statusConteudo.textContent = "Alterações salvas com sucesso!";
-});
-verificarAcesso()
+// INICIAR VERIFICAÇÃO
+
+verificarAcesso();
+
 </script>
-  
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
       .then((registration) => {
-        console.log("SantaKai PWA ativado!", registration.scope);
+        console.log(
+          "SantaKai PWA ativado!",
+          registration.scope
+        );
       })
       .catch((error) => {
         console.error("Erro ao ativar PWA:", error);
