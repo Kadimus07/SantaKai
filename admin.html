@@ -182,103 +182,242 @@
     
 /* TELA DE ABERTURA SANTAKAI */
 
+/* ABERTURA ANIMADA PAINEL SANTAKAI */
+
 .splash-screen {
   position: fixed;
   inset: 0;
   z-index: 9999;
+  overflow: hidden;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #080d20;
-  transition: opacity .6s ease, visibility .6s ease;
+
+  padding: 30px 22px;
+  background:
+    radial-gradient(ellipse at 50% 42%,
+      rgba(12,35,76,.55),
+      transparent 55%),
+    #080d20;
+
+  transition: opacity .7s ease, visibility .7s ease;
 }
 
 .splash-screen.hide {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
-.splash-icon {
-  width: 112px;
-  height: 112px;
+.splash-art {
+  width: min(76vw, 290px);
+  aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 18px;
-  margin-bottom: 22px;
-  box-shadow: 0 0 28px rgba(244,197,66,.12);
-  animation: splashAppear .8s ease both;
+  border-radius: 50%;
+  margin-bottom: 28px;
+
+  filter: drop-shadow(0 0 22px rgba(244,197,66,.18));
+  animation: craneFloat 3s ease-in-out infinite;
 }
 
 .splash-title {
   color: #f4c542;
-  font-size: 25px;
+  font-size: clamp(25px, 7vw, 34px);
   font-weight: bold;
-  margin-bottom: 9px;
+  text-align: center;
+  letter-spacing: .5px;
+  margin-bottom: 12px;
+  text-shadow: 0 0 18px rgba(244,197,66,.18);
+}
+
+.splash-title span {
+  color: #fff;
+}
+
+.splash-divider {
+  width: 85%;
+  max-width: 330px;
+  height: 2px;
+  margin-bottom: 16px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f4c542,
+    #ffe89a,
+    #f4c542,
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(244,197,66,.35);
 }
 
 .splash-subtitle {
-  color: #c7ceda;
-  font-size: 14px;
-  margin-bottom: 30px;
+  color: #d0d5e3;
+  font-size: 15px;
+  margin-bottom: 42px;
+  text-align: center;
 }
 
 .splash-progress {
-  width: 170px;
-  height: 3px;
-  background: #26344d;
-  border-radius: 10px;
+  width: 88%;
+  max-width: 340px;
+  height: 11px;
   overflow: hidden;
-  margin-bottom: 15px;
+  border: 1px solid #536078;
+  border-radius: 20px;
+  background: #101b35;
+  box-shadow: 0 0 12px rgba(244,197,66,.08);
 }
 
 .splash-progress-bar {
-  width: 40%;
+  width: 38%;
   height: 100%;
-  background: #f4c542;
-  border-radius: 10px;
-  animation: progressoSantaKai 1.3s ease-in-out infinite;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    90deg,
+    #d99b16,
+    #ffe88a,
+    #f4c542
+  );
+
+  box-shadow: 0 0 15px #f4c542;
+  animation: loadingMove 1.5s ease-in-out infinite;
 }
 
 .splash-loading {
-  color: #aab4c8;
-  font-size: 12px;
-  letter-spacing: 1px;
+  color: #d0d5e3;
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin-top: 23px;
 }
 
-@keyframes progressoSantaKai {
-  from {
+/* PETALAS ANIMADAS */
+
+.splash-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.splash-petal {
+  position: absolute;
+  top: -30px;
+  width: 9px;
+  height: 13px;
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(135deg, #ffb0d4, #ed398b);
+  opacity: .8;
+
+  animation: petalFall linear infinite;
+}
+
+.splash-petal:nth-child(1) {
+  left: 10%;
+  animation-duration: 7s;
+}
+
+.splash-petal:nth-child(2) {
+  left: 25%;
+  animation-duration: 9s;
+  animation-delay: 2s;
+}
+
+.splash-petal:nth-child(3) {
+  left: 43%;
+  animation-duration: 8s;
+  animation-delay: 1s;
+}
+
+.splash-petal:nth-child(4) {
+  left: 62%;
+  animation-duration: 10s;
+  animation-delay: 3s;
+}
+
+.splash-petal:nth-child(5) {
+  left: 78%;
+  animation-duration: 7.5s;
+  animation-delay: 1.5s;
+}
+
+.splash-petal:nth-child(6) {
+  left: 92%;
+  animation-duration: 9s;
+  animation-delay: 4s;
+}
+
+@keyframes craneFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.015);
+  }
+}
+
+@keyframes loadingMove {
+  0% {
     transform: translateX(-110%);
   }
-  to {
-    transform: translateX(350%);
+  100% {
+    transform: translateX(280%);
   }
 }
 
-@keyframes splashAppear {
-  from {
+@keyframes petalFall {
+  0% {
+    transform: translateY(-30px) rotate(0deg);
     opacity: 0;
-    transform: scale(.88);
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
+  10% {
+    opacity: .85;
+  }
+  100% {
+    transform: translateY(110vh) translateX(70px) rotate(420deg);
+    opacity: 0;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-screen *,
+  .splash-screen::before {
+    animation: none !important;
+  }
+}
+
 
   </style>
 </head>
 
 <body>
 
+
 <div class="splash-screen" id="splash-screen">
+
+  <div class="splash-petals">
+    <span class="splash-petal"></span>
+    <span class="splash-petal"></span>
+    <span class="splash-petal"></span>
+    <span class="splash-petal"></span>
+    <span class="splash-petal"></span>
+    <span class="splash-petal"></span>
+  </div>
 
   <img
     src="./santakai-icon-512.png"
     alt="Garça SantaKai"
-    class="splash-icon"
+    class="splash-art"
   >
 
-  <h1 class="splash-title">Painel SantaKai</h1>
+  <h1 class="splash-title">
+    <span>Painel</span> SantaKai
+  </h1>
+
+  <div class="splash-divider"></div>
 
   <p class="splash-subtitle">
     Centro de administração
@@ -288,9 +427,12 @@
     <div class="splash-progress-bar"></div>
   </div>
 
-  <p class="splash-loading">Carregando...</p>
+  <p class="splash-loading">
+    Carregando...
+  </p>
 
 </div>
+
   
   <main class="login">
 
@@ -394,19 +536,39 @@
     }
   </script>
   
+
 <script>
-  setTimeout(() => {
-    const splash = document.getElementById("splash-screen");
+  const splashInicio = Date.now();
+  let splashFinalizado = false;
 
-    if (splash) {
-      splash.classList.add("hide");
+  function finalizarSplash() {
+    if (splashFinalizado) return;
 
-      setTimeout(() => {
-        splash.remove();
-      }, 650);
-    }
-  }, 1400);
+    splashFinalizado = true;
+
+    const tempoDecorrido = Date.now() - splashInicio;
+    const espera = Math.max(0, 2000 - tempoDecorrido);
+
+    setTimeout(() => {
+      const splash = document.getElementById("splash-screen");
+
+      if (splash) {
+        splash.classList.add("hide");
+
+        setTimeout(() => {
+          splash.remove();
+        }, 750);
+      }
+    }, espera);
+  }
+
+  window.addEventListener("load", finalizarSplash, {
+    once: true
+  });
+
+  setTimeout(finalizarSplash, 4000);
 </script>
+
   
 
 </body>
