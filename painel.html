@@ -200,6 +200,23 @@
         grid-template-columns: 1fr;
       }
     }
+    .cargo-administradora {
+  color: #ff3333;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cargo-financeiro {
+  color: #ff8c00;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cargo-coordenador {
+  color: #22c55e;
+  font-weight: 800;
+  text-transform: uppercase;
+}
   </style>
   <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#101b2d">
@@ -367,11 +384,37 @@ async function verificarAcesso() {
     return;
   }
 
-  document.getElementById("usuario").textContent =
-    perfil.full_name || data.session.user.email;
+  const cargo = document.getElementById("cargo");
 
-  document.getElementById("cargo").textContent =
-    perfil.role || "Usuário";
+const papel = String(perfil.role || "Usuário")
+  .trim()
+  .toLowerCase();
+
+const cargos = {
+  administradora: {
+    nome: "ADMINISTRADORA",
+    classe: "cargo-administradora"
+  },
+  financeiro: {
+    nome: "FINANCEIRO",
+    classe: "cargo-financeiro"
+  },
+  coordenador: {
+    nome: "COORDENADOR",
+    classe: "cargo-coordenador"
+  }
+};
+
+cargo.textContent = cargos[papel]?.nome || perfil.role || "Usuário";
+
+cargo.classList.remove(
+  "cargo-administradora",
+  "cargo-financeiro",
+  "cargo-coordenador"
+);
+
+if (cargos[papel]) {
+  cargo.classList.add(cargos[papel].classe);
 }
 
 document.getElementById("sair").addEventListener("click", async function() {
