@@ -1,11 +1,16 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101b2d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SantaKai">
+
+  <link rel="manifest" href="./manifest.json">
+
   <title>Painel Administrativo | SantaKai</title>
 
   <style>
@@ -17,15 +22,23 @@
 
     body {
       min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
       font-family: Arial, sans-serif;
       color: #fff;
+
       background:
-        linear-gradient(rgba(5,10,27,.82), rgba(5,10,27,.94)),
-        url("./santakai-sakura-background.png") center/cover fixed;
+        linear-gradient(
+          rgba(5,10,27,.82),
+          rgba(5,10,27,.94)
+        ),
+        url("./santakai-sakura-background.png")
+        center/cover fixed;
+
+      animation: entradaPagina .7s ease-out both;
     }
 
     .login {
@@ -33,16 +46,26 @@
       max-width: 420px;
       padding: 38px 28px;
       text-align: center;
+
       background: rgba(16,27,45,.94);
       border: 1px solid rgba(244,197,66,.4);
       border-radius: 18px;
-      box-shadow: 0 15px 45px rgba(0,0,0,.35);
+
+      box-shadow:
+        0 15px 45px rgba(0,0,0,.35),
+        0 0 25px rgba(244,197,66,.04);
+
+      animation: entradaLogin .85s .1s ease-out both;
     }
 
     .logo {
       width: 115px;
       max-width: 45%;
       margin-bottom: 18px;
+
+      filter: drop-shadow(0 0 5px rgba(244,197,66,.25));
+
+      animation: brilhoLogo 3.5s ease-in-out 1s infinite alternate;
     }
 
     h1 {
@@ -73,10 +96,12 @@
       color: #fff;
       font-size: 15px;
       outline: none;
+      transition: border-color .25s, box-shadow .25s;
     }
 
     input:focus {
       border-color: #f4c542;
+      box-shadow: 0 0 0 3px rgba(244,197,66,.10);
     }
 
     button {
@@ -90,10 +115,17 @@
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
+      transition: background .25s, transform .25s, box-shadow .25s;
     }
 
     button:hover {
       background: #ffe28a;
+      box-shadow: 0 5px 18px rgba(244,197,66,.18);
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: scale(.98);
     }
 
     .back {
@@ -102,13 +134,52 @@
       color: #e2c76e;
       font-size: 13px;
       text-decoration: none;
+      transition: color .25s;
+    }
+
+    .back:hover {
+      color: #ffe28a;
+    }
+
+    @keyframes entradaPagina {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes entradaLogin {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes brilhoLogo {
+      from {
+        filter: drop-shadow(0 0 3px rgba(244,197,66,.15));
+      }
+      to {
+        filter: drop-shadow(0 0 10px rgba(244,197,66,.42));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
-  <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#101b2d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SantaKai">
 </head>
 
 <body>
@@ -157,63 +228,63 @@
 
   </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
-const SUPABASE_URL = "https://gmmdarzqdwuzaaxbsewi.supabase.co";
-const SUPABASE_KEY = "sb_publishable_5VCflmjMUo4ZdEUbhw4ZVA_7hO3iIFh";
+  <script>
+    const SUPABASE_URL = "https://gmmdarzqdwuzaaxbsewi.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_5VCflmjMUo4ZdEUbhw4ZVA_7h";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-document.getElementById("login-form").addEventListener("submit", async function(event) {
-  event.preventDefault();
+    document.getElementById("login-form").addEventListener("submit", async function(event) {
+      event.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
-  const senha = document.getElementById("senha").value;
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("senha").value;
 
-  try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: senha
+      try {
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: senha
+        });
+
+        if (error) throw error;
+
+        const { data: perfil, error: erroPerfil } = await supabaseClient
+          .from("profiles")
+          .select("role, active, full_name")
+          .eq("id", data.user.id)
+          .single();
+
+        if (erroPerfil || !perfil || !perfil.active) {
+          await supabaseClient.auth.signOut();
+          throw new Error("Usuário sem perfil ativo no painel.");
+        }
+
+        window.location.href = "./painel.html";
+
+      } catch (error) {
+        alert("Não foi possível entrar: " + error.message);
+      }
     });
+  </script>
 
-    if (error) throw error;
-
-    const { data: perfil, error: erroPerfil } = await supabaseClient
-      .from("profiles")
-      .select("role, active, full_name")
-      .eq("id", data.user.id)
-      .single();
-
-    if (erroPerfil || !perfil || !perfil.active) {
-      await supabaseClient.auth.signOut();
-      throw new Error("Usuário sem perfil ativo no painel.");
-    }
-
-    window.location.href = "./painel.html";
-
-  } catch (error) {
-    alert("Não foi possível entrar: " + error.message);
-  }
-});
-</script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then((registration) => {
-        console.log("SantaKai PWA ativado!", registration.scope);
-      })
-      .catch((error) => {
-        console.error("Erro ao ativar PWA:", error);
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then((registration) => {
+            console.log("SantaKai PWA ativado!", registration.scope);
+          })
+          .catch((error) => {
+            console.error("Erro ao ativar PWA:", error);
+          });
       });
-  });
-}
-</script>
+    }
+  </script>
 
 </body>
 </html>
