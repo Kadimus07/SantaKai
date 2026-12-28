@@ -170,15 +170,6 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
     
 /* TELA DE ABERTURA SANTAKAI */
 
@@ -379,13 +370,6 @@
   100% {
     transform: translateY(110vh) translateX(70px) rotate(420deg);
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .splash-screen *,
-  .splash-screen::before {
-    animation: none !important;
   }
 }
 
